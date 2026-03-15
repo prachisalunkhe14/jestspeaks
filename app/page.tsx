@@ -1219,25 +1219,44 @@ import Image from "next/image"
 export default function LandingPage() {
   const [status, setStatus] = useState("")
 
-  const handleStart = async (id: number) => {
-    try {
-      const res = await fetch(`http://localhost:5000/start_camera/${id}`)
-      const data = await res.json()
-      setStatus(data.status)
-    } catch {
-      setStatus("Failed to start camera")
-    }
-  }
+  // const handleStart = async (id: number) => {
+  //   try {
+  //     const res = await fetch(`http://localhost:5000/start_camera/${id}`)
+  //     const data = await res.json()
+  //     setStatus(data.status)
+  //   } catch {
+  //     setStatus("Failed to start camera")
+  //   }
+  // }
 
-  const handleStop = async (id: number) => {
-    try {
-      const res = await fetch(`http://localhost:5000/stop_camera/${id}`)
-      const data = await res.json()
-      setStatus(data.status)
-    } catch {
-      setStatus("Failed to stop camera")
-    }
+  // const handleStop = async (id: number) => {
+  //   try {
+  //     const res = await fetch(`http://localhost:5000/stop_camera/${id}`)
+  //     const data = await res.json()
+  //     setStatus(data.status)
+  //   } catch {
+  //     setStatus("Failed to stop camera")
+  //   }
+  // }
+  const handleStart = async (id: number) => {
+  try {
+    const res = await fetch(`https://username-jestspeaks.hf.space/start_camera/${id}`)
+    const data = await res.json()
+    setStatus(data.status)
+  } catch {
+    setStatus("Failed to start camera")
   }
+}
+
+const handleStop = async (id: number) => {
+  try {
+    const res = await fetch(`https://username-jestspeaks.hf.space/stop_camera/${id}`)
+    const data = await res.json()
+    setStatus(data.status)
+  } catch {
+    setStatus("Failed to stop camera")
+  }
+}
 
   // ⭐ ADD THIS FUNCTION HERE
   const predictSign = async (imageData: string) => {
